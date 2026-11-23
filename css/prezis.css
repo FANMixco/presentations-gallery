@@ -30,6 +30,47 @@ footer {
     text-align: center
 }
 
+@media (horizontal-viewport-segments: 2) {
+    body {
+        --gallery-first-panel: env(viewport-segment-width 0 0, 50%);
+        --gallery-hinge: calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px));
+    }
+
+    #pptGallery {
+        max-width: none;
+        padding-inline: 0;
+    }
+
+    #header,
+    #pptGallery .nav-tabs,
+    #pptGallery .row-container.full-width,
+    #pptGallery .store,
+    footer {
+        width: var(--gallery-first-panel);
+    }
+
+    #header,
+    #pptGallery .nav-tabs,
+    footer {
+        padding-inline: 12px;
+    }
+
+    footer {
+        margin-inline: 0;
+    }
+
+    #pptGallery .row-container.justify-content-center:not(.store) {
+        display: grid;
+        grid-template-columns: var(--gallery-first-panel) minmax(0, 1fr);
+        column-gap: var(--gallery-hinge);
+    }
+
+    #pptGallery .row-container.justify-content-center:not(.store) > * {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
 
 @media (prefers-color-scheme: dark) {
   html {
