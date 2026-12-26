@@ -2,6 +2,25 @@
     display: none
 }
 
+#galleryTitle .title-gallery {
+    display: inline-block;
+}
+
+@media (max-width: 767.98px) {
+    #galleryTitle {
+        font-size: 1.5rem;
+    }
+
+    #galleryTitle .title-divider {
+        display: none;
+    }
+
+    #galleryTitle .title-gallery {
+        display: block;
+        margin-top: .25rem;
+    }
+}
+
 .gallery-block {
     padding-top: 0
 }
@@ -72,18 +91,88 @@ footer {
 }
 
 
-@media (prefers-color-scheme: dark) {
-  html {
-    background-color: #FAFAFA;
-    filter: invert(1) hue-rotate(180deg);
-  }
+footer .form-switch {
+  min-height: 44px;
+  color: #596475;
+}
 
-  /* Revert the inversion for images, videos, and media */
-  img, video, picture, svg, canvas {
-    filter: invert(1) hue-rotate(180deg);
-  }
+#darkMode {
+  font-size: 18px;
+}
 
-  .preziIcon {
-    filter: invert(0) hue-rotate(180deg)!important;
-  }
+.theme-sun {
+  color: #a05200;
+}
+
+html.dark footer .form-switch {
+  color: #afb9ca;
+}
+
+html.dark .theme-sun {
+  color: inherit;
+}
+
+html.dark .theme-moon {
+  color: #a9ccff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bs-body-bg: #101216;
+  --bs-body-color: #edf0f5;
+  --bs-link-color: #85baff;
+  --bs-link-hover-color: #b6d6ff;
+}
+
+html.dark .cards-gallery .card a {
+  color: #f8fafc;
+}
+
+html.dark .nav-tabs .nav-link:not(.active) {
+  color: var(--bs-link-color);
+}
+
+html.dark .nav-tabs .nav-link:not(.active):is(:hover, :focus-visible) {
+  color: var(--bs-link-hover-color);
+}
+
+html.dark .nav-tabs {
+  --bs-nav-tabs-border-color: #414958;
+  --bs-nav-tabs-link-active-bg: #242a34;
+  --bs-nav-tabs-link-active-color: #fff;
+  --bs-nav-tabs-link-active-border-color: #414958 #414958 #242a34;
+}
+
+html.dark .cards-gallery .card {
+  --bs-card-bg: #242a34;
+  color: #f8fafc;
+  outline: 1px solid #414958;
+  outline-offset: -1px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+}
+
+html.dark .cards-gallery .card img {
+  background: #20252e;
+  box-shadow: 0 1px #414958;
+}
+
+html.dark .card:has(:focus-visible) {
+  outline-color: #85baff;
+}
+
+html.dark .card a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+html.dark .card .text-muted {
+  color: #b7c0cf !important;
+}
+
+html.dark footer {
+  color: #b7c0cf;
+}
+
+html.dark .preziIcon {
+  filter: invert(1);
 }
